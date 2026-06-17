@@ -4,6 +4,7 @@ Generate images with various payloads for file upload vulnerability testing.
 
 ## Features
 
+### Classic Tests
 - **EXIF Injection**: XSS, SSRF, XXE, SQL injection, command injection, etc.
 - **Polyglot Files**: JPG+PHP, JPG+JSP, JPG+ASP, JPG+HTML
 - **Extension Bypass**: Double extensions, null byte injection
@@ -11,6 +12,11 @@ Generate images with various payloads for file upload vulnerability testing.
 - **SVG Tests**: XXE, XSS, SSRF
 - **DoS Testing**: Large file generation
 - **Malformed EXIF**: Parser crash testing
+
+### Advanced Tests (NEW in v2.0)
+- **Modern Polyglots**: WebP+PHP, PNG+JSP, GIF+JavaScript
+- **Advanced Metadata**: IPTC injection, XMP injection, ICC profile exploitation
+- **ImageMagick Exploits**: MVG command injection, MSL file write
 - **Burp Collaborator Integration**: Out-of-band detection
 
 ## Quick Start
@@ -50,9 +56,12 @@ options:
 
 ## Generated Files
 
-The tool generates **27 test files**:
+The tool generates **34+ test files**:
 - 24 JPG files with various payloads
 - 3 SVG files (XXE, XSS, SSRF)
+- 3 Modern polyglot files (WebP, PNG, GIF)
+- 2-3 Advanced metadata tests (IPTC, XMP, ICC)
+- 2 ImageMagick exploit files (MVG, MSL)
 
 ### Example Output
 
@@ -112,11 +121,27 @@ Upload with wrong Content-Type:
 - XSS in SVG
 - SSRF in SVG
 
+### 8. Modern Polyglots (3 tests) - NEW
+- **WebP + PHP**: Valid WebP image with embedded PHP code
+- **PNG + JSP**: Valid PNG with JSP in tEXt chunk
+- **GIF + JavaScript**: Valid GIF with embedded JavaScript
+
+### 9. Advanced Metadata (2-3 tests) - NEW
+- **IPTC Injection**: Malicious payloads in IPTC metadata fields
+- **XMP Injection**: XSS, SSRF, and PHP in XMP/RDF metadata
+- **ICC Profile Exploit**: Oversized ICC color profile with SSRF
+
+### 10. ImageMagick Exploits (2 tests) - NEW
+- **MVG Command Injection**: ImageMagick Vector Graphics RCE attempt (CVE-2016-3714 style)
+- **MSL File Write**: Magick Scripting Language arbitrary file write
+
 ## Requirements
 
 - Python 3.7+
-- Pillow
-- piexif
+- Pillow (image processing)
+- piexif (EXIF manipulation)
+- pillow-heif (HEIF/HEIC support - optional)
+- iptcinfo3 (IPTC metadata - optional)
 
 ## Installation
 
@@ -205,6 +230,14 @@ Inspired by [malicious-pdf](https://github.com/jonaslejon/malicious-pdf)
 Security Research Tool
 
 ## Changelog
+
+### v2.0.0 (Latest)
+- **Modern Polyglots**: WebP+PHP, PNG+JSP, GIF+JavaScript
+- **Advanced Metadata**: IPTC injection, XMP injection, ICC profile exploitation
+- **ImageMagick Exploits**: MVG command injection, MSL file write
+- Enhanced terminal output with categorized tables
+- Improved error handling for optional dependencies
+- Updated documentation
 
 ### v1.0.0
 - Initial release
